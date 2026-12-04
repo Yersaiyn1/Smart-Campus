@@ -51,9 +51,20 @@ describe("Smart Campus Availability", () => {
     expect(result).toEqual({ status: "available" });
   });
 
-  it("rejects a booking of 121 minutes", () => {
+  it("rejects a booking of 121 minutes and explains how to meet the limit", () => {
     const result = checkAvailability("r1", 840, 961, 480, dummyRoom, dummyBookings);
-    expect(result).toEqual({ status: "unavailable", reasons: ["Booking too long."] });
+    expect(result).toEqual({
+      status: "unavailable",
+      reasons: ["Shorten the time slot to 120 minutes or less."],
+    });
+  });
+
+  it("rejects a zero-minute booking", () => {
+    const result = checkAvailability("r1", 840, 840, 480, dummyRoom, dummyBookings);
+    expect(result).toEqual({
+      status: "unavailable",
+      reasons: ["End time must be later than start time."],
+    });
   });
 
   it("rejects any booking in a blocked room", () => {

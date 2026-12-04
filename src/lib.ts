@@ -1,4 +1,5 @@
 import type { Room, Booking, CheckResult } from "./types";
+import { MAX_BOOKING_MINUTES } from "./types";
 import { findBookingViolations } from "./bookingRules";
 import type { BookingRule } from "./bookingRules";
 
@@ -7,7 +8,7 @@ export const REASON_TEXT: Record<BookingRule, string> = {
   invalidEnd: "Invalid end time.",
   endBeforeStart: "End time must be later than start time.",
   startInPast: "Start time must be in the future.",
-  tooLong: "Booking too long.",
+  tooLong: `Shorten the time slot to ${MAX_BOOKING_MINUTES} minutes or less.`,
   roomBlocked: "Room is blocked.",
   overlap: "Overlaps with another booking.",
 };

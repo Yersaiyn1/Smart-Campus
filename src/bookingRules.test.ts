@@ -58,7 +58,7 @@ describe("checkAvailability", () => {
     const result = checkAvailability("r1", 630, 900, 480, blockedRoom, existing);
     expect(result).toEqual({
       status: "unavailable",
-      reasons: ["Booking too long.", "Room is blocked.", "Overlaps with another booking."],
+      reasons: ["Shorten the time slot to 120 minutes or less.", "Room is blocked.", "Overlaps with another booking."],
     });
   });
 
